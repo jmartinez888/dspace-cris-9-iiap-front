@@ -8903,10 +8903,10 @@
   "submission.workflow.tasks.claimed.reject_help": 'Si ha revisado el ítem y ha encontrado que <strong> no </strong> es adecuado para su inclusión en la colección, seleccione "Rechazar". Luego, se le pedirá que introduzca un mensaje que indique por qué el ítem no es adecuado y si el remitente debe cambiar algo y volver a enviarlo.',
 
   // "submission.workflow.tasks.claimed.return": "Return to pool",
-  "submission.workflow.tasks.claimed.return": "Devolver al pool",
+  "submission.workflow.tasks.claimed.return": "Devolver a la bandeja del grupo",
 
   // "submission.workflow.tasks.claimed.return_help": "Return the task to the pool so that another user may perform the task.",
-  "submission.workflow.tasks.claimed.return_help": "Devuelva la tarea al pool para que otro usuario pueda realizarla.",
+  "submission.workflow.tasks.claimed.return_help": "Devuelva la tarea a la bandeja del grupo para que otro usuario pueda realizarla.",
 
   // "submission.workflow.tasks.generic.error": "Error occurred during operation...",
   "submission.workflow.tasks.generic.error": "Ocurrió un error durante la operación...",
@@ -13771,19 +13771,19 @@
   "submission.workflow.tasks.bulk.item.error": "Acción omitida para {{itemNumber}} elementos",
 
   // "submission.workflow.tasks.pool.claim.selected": "Claim selected",
-  "submission.workflow.tasks.pool.claim.selected": "Reclamo seleccionado",
+  "submission.workflow.tasks.pool.claim.selected": "Asumir seleccionadas",
 
   // "submission.workflow.tasks.claimed.approve.selected": "Approve selected",
-  "submission.workflow.tasks.claimed.approve.selected": "Aprobar seleccionado",
+  "submission.workflow.tasks.claimed.approve.selected": "Aprobar seleccionadas",
 
   // "submission.workflow.tasks.claimed.reject.selected.submit": "Reject selected",
-  "submission.workflow.tasks.claimed.reject.selected.submit": "Rechazar seleccionado",
+  "submission.workflow.tasks.claimed.reject.selected.submit": "Rechazar seleccionadas",
 
   // "submission.workflow.tasks.claimed.return.selected": "Return selected to pool",
-  "submission.workflow.tasks.claimed.return.selected": "Volver seleccionado al grupo",
+  "submission.workflow.tasks.claimed.return.selected": "Devolver seleccionadas a la bandeja del grupo",
 
   // "submission.workflow.tasks.pool.claim_selected_help": "Assign selected tasks to yourself.",
-  "submission.workflow.tasks.pool.claim_selected_help": "Asigna tareas seleccionadas a ti mismo.",
+  "submission.workflow.tasks.pool.claim_selected_help": "Asígnese las tareas seleccionadas.",
 
   // "submission.workflow.tasks.claimed.approve_selected_help": "Approve selected tasks.",
   "submission.workflow.tasks.claimed.approve_selected_help": "Aprobar tareas seleccionadas.",
