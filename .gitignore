@@ -42,3 +42,7 @@ yarn-error.log
 junit.xml
 
 /src/mirador-viewer/config.local.js
+
+# Local agent and Claude Code directories
+/.agents/
+/.claude/
