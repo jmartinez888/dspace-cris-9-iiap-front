@@ -152,28 +152,6 @@ ds-dynamic-form-control-container.d-none {
     visibility: collapse;
 }
 
-/* Botones que por defecto eran grises (btn-dark) ahora son Verde Institucional */
-.btn-dark {
-    background-color: #94ba65 !important;
-    border-color: #94ba65 !important;
-    color: #fff !important;
-
-    &:hover {
-        background-color: #7da54e !important;
-        border-color: #7da54e !important;
-    }
-}
-
-.btn-outline-dark {
-    border-color: #94ba65 !important;
-    color: #94ba65 !important;
-
-    &:hover {
-        background-color: #94ba65 !important;
-        color: #fff !important;
-    }
-}
-
 button.switch {
     outline: none;
 }
@@ -482,62 +460,6 @@ ul.dso-edit-menu-dropdown>li .nav-item.nav-link {
 
         &:focus {
             outline-color: darken($success, 20%);
-        }
-    }
-
-    &.btn-outline-success {
-        border-color: darken($success, 20%);
-        color: darken($success, 20%);
-
-        &:hover {
-            background-color: darken($success, 30%);
-            color: $white;
-        }
-
-        &:focus {
-            outline-color: darken($success, 20%);
-        }
-    }
-
-    &.btn-warning {
-        background-color: darken($warning, 20%);
-
-        &:hover {
-            background-color: darken($warning, 30%);
-        }
-
-        &:disabled {
-            background-color: transparent;
-        }
-
-        &:focus {
-            outline-color: darken($warning, 22%);
-        }
-    }
-
-    &.btn-outline-warning {
-        border-color: darken($warning, 20%);
-        color: darken($warning, 20%);
-
-        &:hover {
-            background-color: darken($warning, 30%);
-            color: $white;
-        }
-
-        &:disabled {
-            background-color: transparent;
-
-            &:hover {
-                color: darken($warning, 20%);
-            }
-        }
-
-        :focus {
-            outline-color: darken($warning, 22%);
-        }
-
-        &:not(:disabled):hover {
-            background-color: darken($warning, 22%);
         }
     }
 
@@ -890,11 +812,30 @@ html body .btn-orange {
         border-color: #FF7E2E !important;
         color: #fff !important;
 
-        &:hover {
+        &:hover,
+        &:focus,
+        &:active,
+        &.active {
             background-color: #e66a1f !important;
             border-color: #e66a1f !important;
             color: #fff !important;
         }
+    }
+}
+
+/* Estados interactivos de botones sólidos verdes: el override genérico de
+   `html body .btn:hover/:focus/:active` pintaba el texto verde sobre fondo verde
+   (texto invisible en Exportar, Guardar, etc.). Hover, foco y pulsado comparten
+   el mismo verde oscuro con texto blanco. */
+html body .btn-primary:not(.btn-orange),
+html body .btn-secondary:not(.btn-orange) {
+    &:hover,
+    &:focus,
+    &:active,
+    &.active {
+        background-color: #7da54e !important;
+        border-color: #7da54e !important;
+        color: #fff !important;
     }
 }
 
@@ -933,6 +874,249 @@ html body .btn.btn-danger {
     .fas, .far, .fab, i {
         color: #ffffff !important;
     }
+}
+
+/* Botones que por defecto eran grises (btn-dark / btn-outline-dark) ahora son
+   Verde Institucional. Van con `.btn.` para ganar al override genérico de
+   `html body .btn` (que los dejaba transparentes y, en hover, con texto verde
+   sobre fondo verde): menú de edición de ítems, Exportar CSV, impersonación,
+   LDN, control de acceso y Quality Assurance. */
+html body .btn.btn-dark {
+    background-color: #94ba65 !important;
+    border-color: #94ba65 !important;
+    color: #fff !important;
+
+    &:hover,
+    &:focus,
+    &:active,
+    &.active,
+    &.show {
+        background-color: #7da54e !important;
+        border-color: #7da54e !important;
+        color: #fff !important;
+    }
+
+    .fas, .far, .fab, i {
+        color: #fff !important;
+    }
+}
+
+html body .btn.btn-outline-dark {
+    background-color: transparent !important;
+    border-color: #94ba65 !important;
+    color: #94ba65 !important;
+
+    &:hover,
+    &:active,
+    &.active,
+    &.show {
+        background-color: #94ba65 !important;
+        border-color: #94ba65 !important;
+        color: #fff !important;
+
+        .fas, .far, .fab, i {
+            color: #fff !important;
+        }
+    }
+
+    &:focus:not(:hover) {
+        color: #7da54e !important;
+        border-color: #7da54e !important;
+    }
+
+    // Respeta `border-0` (p. ej. botón de control de acceso)
+    &.border-0,
+    &.border-0:hover,
+    &.border-0:focus {
+        border-color: transparent !important;
+    }
+}
+
+/* Botones outline de peligro (eliminar, descartar, denegar): rojo semántico,
+   alineado con btn-danger. Sin esto el override genérico de `html body .btn`
+   los dejaba sin borde y con texto verde, indistinguibles de una acción neutra. */
+html body .btn.btn-outline-danger {
+    background-color: transparent !important;
+    border-color: #cf4444 !important;
+    color: #cf4444 !important;
+
+    &:hover,
+    &:active,
+    &.active {
+        background-color: #cf4444 !important;
+        border-color: #cf4444 !important;
+        color: #fff !important;
+
+        .fas, .far, .fab, i {
+            color: #fff !important;
+        }
+    }
+
+    &:active {
+        background-color: #a83232 !important;
+        border-color: #a83232 !important;
+    }
+
+    &:focus:not(:hover) {
+        color: #a83232 !important;
+        border-color: #a83232 !important;
+        outline-color: #a83232 !important;
+    }
+
+    &:disabled,
+    &.disabled {
+        background-color: transparent !important;
+        color: #cf4444 !important;
+    }
+}
+
+/* Botones de advertencia (rechazar tarea, deshacer, restablecer, retirar ítem):
+   naranja de advertencia oscurecido para que el texto blanco tenga contraste y
+   no se confunda con el naranja de marca (btn-orange). Sin esto el override
+   genérico de `html body .btn` los dejaba transparentes con texto verde. */
+$ds-btn-warning: darken($warning, 20%);
+$ds-btn-warning-hover: darken($warning, 30%);
+
+html body .btn.btn-warning {
+    background-color: $ds-btn-warning !important;
+    border-color: $ds-btn-warning !important;
+    color: #fff !important;
+
+    &:hover,
+    &:focus,
+    &:active,
+    &.active {
+        background-color: $ds-btn-warning-hover !important;
+        border-color: $ds-btn-warning-hover !important;
+        color: #fff !important;
+    }
+
+    &:focus {
+        outline-color: $ds-btn-warning !important;
+    }
+
+    .fas, .far, .fab, i {
+        color: #fff !important;
+    }
+}
+
+html body .btn.btn-outline-warning {
+    background-color: transparent !important;
+    border-color: $ds-btn-warning !important;
+    color: $ds-btn-warning !important;
+
+    &:hover,
+    &:active,
+    &.active {
+        background-color: $ds-btn-warning !important;
+        border-color: $ds-btn-warning !important;
+        color: #fff !important;
+
+        .fas, .far, .fab, i {
+            color: #fff !important;
+        }
+    }
+
+    &:active {
+        background-color: $ds-btn-warning-hover !important;
+        border-color: $ds-btn-warning-hover !important;
+    }
+
+    &:focus:not(:hover) {
+        color: $ds-btn-warning-hover !important;
+        border-color: $ds-btn-warning-hover !important;
+        outline-color: $ds-btn-warning-hover !important;
+    }
+
+    &:disabled,
+    &.disabled {
+        background-color: transparent !important;
+        color: $ds-btn-warning !important;
+    }
+}
+
+/* Resto de variantes (light, info, outline-info, outline-success). Mismo patrón
+   que las anteriores: sólidos con hover/foco/pulsado más oscuros y texto que
+   nunca coincide con el fondo; outline con borde y texto del color, hover
+   relleno con texto blanco. Sin esto el override genérico de `html body .btn`
+   los dejaba transparentes con texto verde. */
+@mixin ds-btn-solid($bg, $bg-strong, $text: #fff, $border: $bg, $border-strong: $bg-strong) {
+    background-color: $bg !important;
+    border-color: $border !important;
+    color: $text !important;
+
+    &:hover,
+    &:focus,
+    &:active,
+    &.active,
+    &.show {
+        background-color: $bg-strong !important;
+        border-color: $border-strong !important;
+        color: $text !important;
+    }
+
+    &:focus {
+        outline-color: $border-strong !important;
+    }
+
+    .fas, .far, .fab, i {
+        color: $text !important;
+    }
+}
+
+@mixin ds-btn-outline($color, $color-strong, $text: $color) {
+    background-color: transparent !important;
+    border-color: $color !important;
+    color: $text !important;
+
+    &:hover,
+    &:active,
+    &.active {
+        background-color: $color !important;
+        border-color: $color !important;
+        color: #fff !important;
+
+        .fas, .far, .fab, i {
+            color: #fff !important;
+        }
+    }
+
+    &:active {
+        background-color: $color-strong !important;
+        border-color: $color-strong !important;
+    }
+
+    &:focus:not(:hover) {
+        color: $color-strong !important;
+        border-color: $color-strong !important;
+        outline-color: $color-strong !important;
+    }
+
+    &:disabled,
+    &.disabled {
+        background-color: transparent !important;
+        color: $text !important;
+    }
+}
+
+// Claro: botón neutro (Editar en admin, Anterior/Siguiente, variante de nombre)
+html body .btn.btn-light {
+    @include ds-btn-solid(#f8f9fa, #e2e6ea, #1a1a1a, #ced4da, #adb5bd);
+}
+
+// Info = naranja de marca en este tema; igual que btn-orange (Reclamar tarea, +)
+html body .btn.btn-info {
+    @include ds-btn-solid(#FF7E2E, #e66a1f);
+}
+
+// Outline info: borde naranja de marca, texto algo más oscuro para leerse sobre blanco
+html body .btn.btn-outline-info {
+    @include ds-btn-outline(#FF7E2E, #e66a1f, darken($info, 15%));
+}
+
+// Outline success: mismo verde oscuro que btn-success (Confirmar, Aceptar sugerencia)
+html body .btn.btn-outline-success {
+    @include ds-btn-outline(#678b3d, #516e2f);
 }
 
 /* Forzar que los bordes de los botones outline tambiÃ©n sean verdes/naranjas */
@@ -1019,6 +1203,14 @@ html body .ds-search-form .btn-primary.ds-search-form-submit {
     border-color: #FF7E2E !important;
     color: #fff !important;
     margin: 0 !important;
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: #e66a1f !important;
+        border-color: #e66a1f !important;
+        color: #fff !important;
+    }
 }
 
 /* Forzar transparencia en botones de "MÃ¡s..." y expanders */
@@ -1072,25 +1264,54 @@ html body .page-link {
 }
 
 /* EstandarizaciÃ³n de Listas y Botones "Examinar" (Collection Browse) */
-html body .list-group-item.active {
+html body .list-group-item {
+    color: #94ba65 !important;
+}
+
+/* Hover/foco solo en ítems interactivos (no en listas estáticas) y con el mismo
+   resaltado verde claro que los dropdowns y typeaheads. El texto verde se
+   oscurece para mantener contraste AA sobre el resaltado. */
+html body .list-group-item-action,
+html body a.list-group-item,
+html body button.list-group-item {
+    &:not(.active):not(.bg-primary):not(.disabled) {
+        &:hover,
+        &:focus-visible {
+            background-color: mix($primary, $white, 18%) !important;
+            color: darken($primary, 32%) !important;
+
+            .text-primary {
+                color: darken($primary, 32%) !important;
+            }
+
+            .text-secondary {
+                color: darken($secondary, 22%) !important;
+            }
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid darken($primary, 20%);
+        outline-offset: -2px;
+    }
+}
+
+/* Ítem seleccionado (p. ej. la colección actual en el selector de DSO del
+   modal de exportación): conserva fondo verde y texto blanco en todos los
+   estados; el hover solo oscurece el verde. Antes el hover genérico ponía fondo
+   gris claro con el texto blanco encima (contenido invisible). */
+html body .list-group-item.active,
+html body .list-group-item.bg-primary {
     background-color: #94ba65 !important;
     border-color: #94ba65 !important;
     color: #fff !important;
 
     &:hover,
-    &:focus {
-        background-color: #94ba65 !important;
-        border-color: #94ba65 !important;
+    &:focus,
+    &:focus-visible {
+        background-color: #7da54e !important;
+        border-color: #7da54e !important;
         color: #fff !important;
-    }
-}
-
-html body .list-group-item {
-    color: #94ba65 !important;
-
-    &:hover {
-        background-color: #f8f9fa !important;
-        color: #7da54e !important;
     }
 }
 
