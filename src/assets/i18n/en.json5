@@ -2158,6 +2158,26 @@
 
   "cris-layout.toggle.close": "Close section",
 
+  "cris-layout.empty-tab.orgunit.organizations": "The organizational unit {{ name }} has no registered dependencies.",
+
+  "cris-layout.empty-tab.orgunit.projects": "The organizational unit {{ name }} has no related projects.",
+
+  "cris-layout.empty-tab.orgunit.publications": "The organizational unit {{ name }} has no registered publications.",
+
+  "cris-layout.empty-tab.orgunit.people": "The organizational unit {{ name }} has no registered people.",
+
+  "cris-layout.empty-tab.person.publications": "{{ name }} has no related publications.",
+
+  "cris-layout.empty-tab.person.projects": "{{ name }} has no related projects.",
+
+  "cris-layout.empty-tab.person.patents": "{{ name }} has no registered patents.",
+
+  "cris-layout.empty-tab.person.orgunits": "{{ name }} has no related organizational units.",
+
+  "cris-layout.empty-tab.project.publications": "{{ name }} has no related publications.",
+
+  "cris-layout.empty-tab.project.orgunits": "{{ name }} has no related organizational units.",
+
   "cris-layout.toggle.aria.open": "Expand {{sectionHeader}} section",
 
   "cris-layout.toggle.aria.close": "Collapse {{sectionHeader}} section",
