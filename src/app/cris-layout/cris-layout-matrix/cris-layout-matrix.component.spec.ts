@@ -4,7 +4,14 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import {
+  TranslateLoader,
+  TranslateModule,
+} from '@ngx-translate/core';
 
+import { DSONameService } from '../../core/breadcrumbs/dso-name.service';
+import { DSONameServiceMock } from '../../shared/mocks/dso-name.service.mock';
+import { TranslateLoaderMock } from '../../shared/mocks/translate-loader.mock';
 import { leadingTabs } from '../../shared/testing/layout-tab.mocks';
 import { CrisLayoutBoxContainerComponent } from './cris-layout-box-container/cris-layout-box-container.component';
 import { CrisLayoutMatrixComponent } from './cris-layout-matrix.component';
@@ -18,7 +25,11 @@ describe('CrisLayoutMatrixComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CrisLayoutMatrixComponent],
+      imports: [
+        CrisLayoutMatrixComponent,
+        TranslateModule.forRoot({ loader: { provide: TranslateLoader, useClass: TranslateLoaderMock } }),
+      ],
+      providers: [{ provide: DSONameService, useClass: DSONameServiceMock }],
     })
       .overrideComponent(CrisLayoutMatrixComponent, { remove: { imports: [CrisLayoutBoxContainerComponent] } }).compileComponents();
   });
