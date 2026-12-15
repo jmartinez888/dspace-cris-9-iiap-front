@@ -27,6 +27,7 @@ import {
 import { isNotEmpty } from '../shared/empty.util';
 import { VarDirective } from '../shared/utils/var.directive';
 import { PaginatedList } from './../core/data/paginated-list.model';
+import { applyEntityTabRules } from './cris-layout-entity-tabs';
 import { CrisLayoutLeadingComponent } from './cris-layout-leading/cris-layout-leading.component';
 import { CrisLayoutLoaderComponent } from './cris-layout-loader/cris-layout-loader.component';
 
@@ -85,149 +86,14 @@ export class CrisLayoutComponent implements OnInit {
   }
 
   /**
-   * Helper to append dummy tabs for OrgUnit and Person if they are missing
+   * Apply the tab rules of the item's entity type (required tabs, order, aliases, hidden tabs).
+   * See {@link ENTITY_TAB_RULES}.
    */
   processEntityTabs(tabs: CrisLayoutTab[]): CrisLayoutTab[] {
     if (!this.item) {
       return tabs;
     }
-    
-    const safeTabs = tabs || [];
-
-    if (this.item.entityType === 'OrgUnit') {
-      const requiredTabs = ['organizations', 'projects', 'publications', 'people'];
-      const existing = safeTabs.map(t => t.shortname);
-      const newTabs = [...safeTabs];
-      
-      requiredTabs.forEach(req => {
-        if (!existing.includes(req)) {
-          const dummy = new CrisLayoutTab();
-          const fakeIds: any = { organizations: 9901, projects: 9902, publications: 9903, people: 9904 };
-          const headers: any = { organizations: 'Dependencias', projects: 'Proyectos', publications: 'Publicaciones', people: 'Personas' };
-          dummy.id = fakeIds[req] || Math.floor(Math.random() * 1000000);
-          dummy.shortname = req;
-          dummy.header = headers[req];
-          dummy.entityType = 'OrgUnit';
-          dummy.leading = false;
-          dummy.isActive = false;
-          dummy.children = [];
-          dummy.rows = [];
-          (dummy as any).isDummy = true;
-          newTabs.push(dummy);
-        }
-      });
-      
-      const order = ['maininformation', 'organizations', 'projects', 'publications', 'people'];
-      newTabs.sort((a, b) => {
-        const idxA = order.indexOf(a.shortname);
-        const idxB = order.indexOf(b.shortname);
-        return (idxA > -1 ? idxA : 99) - (idxB > -1 ? idxB : 99);
-      });
-      
-      return newTabs;
-    }
-
-    if (this.item.entityType === 'Person') {
-      const requiredTabs = ['publications', 'projects', 'patents', 'orgunits'];
-      // Mapping from custom/production shortnames to their standard equivalents
-      const aliasMap: Record<string, string> = {
-        'p_pubs': 'publications',
-        'p_projs': 'projects',
-        'p_pats': 'patents',
-        'p_orgs': 'orgunits',
-      };
-      // Filter out unwanted tabs for Person display
-      const filteredTabs = safeTabs.filter(t => t.shortname !== 'otherinfo' && t.shortname !== 'indicators');
-
-      // Normalize aliased shortnames to their standard equivalents
-      filteredTabs.forEach(t => {
-        if (aliasMap[t.shortname]) {
-          t.shortname = aliasMap[t.shortname];
-        }
-      });
-
-      // Deduplicate tabs with the same shortname after normalization.
-      // When duplicates exist, keep the one that has actual data (rows with boxes).
-      const deduped: CrisLayoutTab[] = [];
-      const seen = new Map<string, number>();
-      filteredTabs.forEach(t => {
-        const idx = seen.get(t.shortname);
-        if (idx === undefined) {
-          seen.set(t.shortname, deduped.length);
-          deduped.push(t);
-        } else {
-          // If the existing one has no data but this one does, replace it
-          const hasData = (tab: CrisLayoutTab) => tab.rows && tab.rows.length > 0;
-          if (!hasData(deduped[idx]) && hasData(t)) {
-            deduped[idx] = t;
-          }
-        }
-      });
-
-      const existing = deduped.map(t => t.shortname);
-      
-      requiredTabs.forEach(req => {
-        if (!existing.includes(req)) {
-          const dummy = new CrisLayoutTab();
-          const fakeIds: any = { publications: 9911, projects: 9912, patents: 9913, orgunits: 9914 };
-          const headers: any = { publications: 'Publicaciones', projects: 'Proyectos', patents: 'Patentes', orgunits: 'Unidades Organizativas' };
-          dummy.id = fakeIds[req] || Math.floor(Math.random() * 1000000);
-          dummy.shortname = req;
-          dummy.header = headers[req];
-          dummy.entityType = 'Person';
-          dummy.leading = false;
-          dummy.isActive = false;
-          dummy.children = [];
-          dummy.rows = [];
-          (dummy as any).isDummy = true;
-          deduped.push(dummy);
-        }
-      });
-
-      const order = ['details', 'publications', 'projects', 'patents', 'orgunits'];
-      deduped.sort((a, b) => {
-        const idxA = order.indexOf(a.shortname);
-        const idxB = order.indexOf(b.shortname);
-        return (idxA > -1 ? idxA : 99) - (idxB > -1 ? idxB : 99);
-      });
-
-      return deduped;
-    }
-
-    if (this.item.entityType === 'Project') {
-      const requiredTabs = ['publications', 'orgunits'];
-      const newTabs = [...safeTabs];
-      const existing = newTabs.map(t => t.shortname);
-      
-      requiredTabs.forEach(req => {
-        if (!existing.includes(req)) {
-          const dummy = new CrisLayoutTab();
-          const fakeIds: any = { publications: 9921, orgunits: 9922 };
-          const headers: any = { publications: 'Publicaciones', orgunits: 'Unidades Organizativas' };
-          dummy.id = fakeIds[req] || Math.floor(Math.random() * 1000000);
-          dummy.shortname = req;
-          dummy.header = headers[req];
-          dummy.entityType = 'Project';
-          dummy.leading = false;
-          dummy.isActive = false;
-          dummy.children = [];
-          dummy.rows = [];
-          (dummy as any).isDummy = true;
-          newTabs.push(dummy);
-        }
-      });
-
-      const order = ['maininformation', 'publications', 'orgunits'];
-      newTabs.sort((a, b) => {
-        const idxA = order.indexOf(a.shortname);
-        const idxB = order.indexOf(b.shortname);
-        return (idxA > -1 ? idxA : 99) - (idxB > -1 ? idxB : 99);
-      });
-
-      return newTabs;
-    }
-
-    return safeTabs;
+    return applyEntityTabRules(this.item.entityType, tabs);
   }
 
   /**
@@ -264,7 +130,7 @@ export class CrisLayoutComponent implements OnInit {
       getFirstSucceededRemoteData(),
       getRemoteDataPayload(),
       getPaginatedListPayload(),
-      map((tabs: CrisLayoutTab[]) => this.processEntityTabs(tabs))
+      map((tabs: CrisLayoutTab[]) => this.processEntityTabs(tabs)),
     );
   }
 
